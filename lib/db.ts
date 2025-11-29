@@ -17,26 +17,39 @@ export async function initializeDatabase() {
     
     // 检查表是否存在，如果不存在则创建
     try {
-      await prisma.url.findFirst()
+      await prisma.shortUrl.findFirst()
       console.log('✅ 数据库表已存在')
     } catch (error) {
       console.log('🔄 数据库表不存在，正在创建...')
       // 在Vercel环境中，使用原始SQL创建表
       try {
-        await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "Url" (
+        await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "short_urls" (
           "id" TEXT NOT NULL PRIMARY KEY,
           "originalUrl" TEXT NOT NULL,
           "shortCode" TEXT NOT NULL UNIQUE,
+          "title" TEXT,
           "clicks" INTEGER NOT NULL DEFAULT 0,
+          "isActive" BOOLEAN NOT NULL DEFAULT true,
           "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
           "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         )`
         
-        await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "User" (
+        await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "users" (
           "id" TEXT NOT NULL PRIMARY KEY,
           "username" TEXT NOT NULL UNIQUE,
           "password" TEXT NOT NULL,
           "role" TEXT NOT NULL DEFAULT 'admin',
+          "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )`
+        
+        await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "visits" (
+          "id" TEXT NOT NULL PRIMARY KEY,
+          "shortUrlId" TEXT NOT NULL,
+          "ipAddress" TEXT,
+          "userAgent" TEXT,
+          "referrer" TEXT,
+          "country" TEXT,
+          "city" TEXT,
           "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
         )`
         

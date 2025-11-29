@@ -7,7 +7,7 @@ export async function GET() {
     await prisma.$connect()
     
     // 检查表是否存在
-    const urlCount = await prisma.url.count().catch(() => 0)
+    const urlCount = await prisma.shortUrl.count().catch(() => 0)
     const userCount = await prisma.user.count().catch(() => 0)
     
     return NextResponse.json({

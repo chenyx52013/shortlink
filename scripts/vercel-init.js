@@ -20,23 +20,25 @@ async function vercelInitialize() {
       
       try {
         await prisma.$executeRaw`
-          CREATE TABLE IF NOT EXISTS "Url" (
+          CREATE TABLE IF NOT EXISTS "short_urls" (
             "id" TEXT NOT NULL PRIMARY KEY,
             "originalUrl" TEXT NOT NULL,
             "shortCode" TEXT NOT NULL UNIQUE,
+            "title" TEXT,
             "clicks" INTEGER NOT NULL DEFAULT 0,
+            "isActive" BOOLEAN NOT NULL DEFAULT true,
             "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             "updatedAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
           )
         `;
-        console.log('✅ Url表创建完成');
+        console.log('✅ short_urls表创建完成');
       } catch (error) {
-        console.log('⚠️ Url表可能已存在:', error.message);
+        console.log('⚠️ short_urls表可能已存在:', error.message);
       }
 
       try {
         await prisma.$executeRaw`
-          CREATE TABLE IF NOT EXISTS "User" (
+          CREATE TABLE IF NOT EXISTS "users" (
             "id" TEXT NOT NULL PRIMARY KEY,
             "username" TEXT NOT NULL UNIQUE,
             "password" TEXT NOT NULL,
@@ -44,9 +46,27 @@ async function vercelInitialize() {
             "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
           )
         `;
-        console.log('✅ User表创建完成');
+        console.log('✅ users表创建完成');
       } catch (error) {
-        console.log('⚠️ User表可能已存在:', error.message);
+        console.log('⚠️ users表可能已存在:', error.message);
+      }
+
+      try {
+        await prisma.$executeRaw`
+          CREATE TABLE IF NOT EXISTS "visits" (
+            "id" TEXT NOT NULL PRIMARY KEY,
+            "shortUrlId" TEXT NOT NULL,
+            "ipAddress" TEXT,
+            "userAgent" TEXT,
+            "referrer" TEXT,
+            "country" TEXT,
+            "city" TEXT,
+            "createdAt" TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+          )
+        `;
+        console.log('✅ visits表创建完成');
+      } catch (error) {
+        console.log('⚠️ visits表可能已存在:', error.message);
       }
 
       // 检查并创建管理员用户
