@@ -6,7 +6,7 @@ import { prisma } from '@/lib/db'
 export async function GET(request: NextRequest) {
   const session = await getServerSession(authOptions)
   
-  if (!session || session.user.role !== 'admin') {
+  if (!session || !session.user || session.user.role !== 'admin') {
     return NextResponse.json(
       { error: '未授权访问' },
       { status: 401 }
@@ -69,7 +69,7 @@ export async function GET(request: NextRequest) {
 export async function DELETE(request: NextRequest) {
   const session = await getServerSession(authOptions)
   
-  if (!session || session.user.role !== 'admin') {
+  if (!session || !session.user || session.user.role !== 'admin') {
     return NextResponse.json(
       { error: '未授权访问' },
       { status: 401 }

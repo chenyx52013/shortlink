@@ -42,12 +42,12 @@ export default function UrlManagement() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (status === 'unauthenticated' || (session && session.user.role !== 'admin')) {
+    if (status === 'unauthenticated' || (session && session.user && session.user.role !== 'admin')) {
       router.push('/admin')
       return
     }
 
-    if (session && session.user.role === 'admin') {
+    if (session && session.user && session.user.role === 'admin') {
       fetchUrls()
     }
   }, [session, status, router, pagination.page, search])

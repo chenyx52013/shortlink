@@ -12,7 +12,7 @@ export default function AdminLogin() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    if (session && session.user.role === 'admin') {
+    if (session && session.user && session.user.role === 'admin') {
       router.push('/admin/dashboard')
     }
   }, [session, router])
@@ -51,7 +51,7 @@ export default function AdminLogin() {
     )
   }
 
-  if (session && session.user.role === 'admin') {
+  if (session && session.user && session.user.role === 'admin') {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
