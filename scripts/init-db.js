@@ -14,7 +14,7 @@ async function initializeDatabase() {
 
     // 2. 推送数据库schema
     console.log('🔄 推送数据库schema...');
-    execSync('npx prisma db push --accept-data-loss', { stdio: 'inherit' });
+    execSync('npx prisma db push --force-reset', { stdio: 'inherit' });
 
     // 3. 连接到数据库并检查
     console.log('🔗 连接到数据库...');
